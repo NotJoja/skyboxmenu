@@ -21,9 +21,9 @@ public class MenuScreen extends Screen {
     private static final int ROW = 24, HEADER = 20;
 
     // state that survives closing the menu
-    private static int pageIndex = 0;
+    static int pageIndex = 0;
     private static final double[] scrollOf = new double[16];
-    private static String target = "";
+    static String target = "";
 
     private static final class Row {
         final Field field;
@@ -132,6 +132,7 @@ public class MenuScreen extends Screen {
         String full = Cmd.full(tail, target);
         Cmd.send(full);
         flash("Sent /" + full);
+        MenuState.save();
     }
 
     private void apply() {
@@ -252,6 +253,7 @@ public class MenuScreen extends Screen {
                     for (AbstractWidget w : all) {
                         if (w.mouseClicked(ev, dbl)) {
                             dragging = w;
+                            if (w instanceof EditBox e) e.setFocused(true);
                             return true;
                         }
                     }
@@ -313,6 +315,7 @@ public class MenuScreen extends Screen {
     @Override
     public void onClose() {
         scrollOf[pageIndex] = scrollTgt;
+        MenuState.save();
         super.onClose();
     }
 }

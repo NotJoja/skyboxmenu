@@ -43,6 +43,9 @@ public abstract class Field {
     public abstract String value();
     public abstract void reset();
     public void validate() {}
+    /** Raw state for saving between sessions; null = nothing to save. */
+    public String saveState() { return null; }
+    public void loadState(String v) {}
 
     public String asArg() {
         String v = value();
@@ -106,6 +109,8 @@ public abstract class Field {
         @Override public String value() { return value; }
         @Override public void reset() { value = initial; }
         @Override public boolean resettable() { return !required; }
+        @Override public String saveState() { return value; }
+        @Override public void loadState(String v) { value = v; }
         @Override public void validate() {
             if (value != null && !options.get().contains(value)) {
                 List<String> o = options.get();
@@ -158,6 +163,8 @@ public abstract class Field {
         @Override public String value() { return value; }
         @Override public void reset() { value = initial; }
         @Override public boolean resettable() { return initial == null; }
+        @Override public String saveState() { return value; }
+        @Override public void loadState(String v) { value = v; }
 
         @Override public List<AbstractWidget> create(MenuScreen s, int x, int w) {
             Button b = Button.builder(Component.literal(value == null ? emptyText : value), btn -> {
@@ -181,6 +188,8 @@ public abstract class Field {
 
         @Override public String value() { return value.isEmpty() ? null : String.join(",", value); }
         @Override public void reset() { value.clear(); }
+        @Override public String saveState() { return value(); }
+        @Override public void loadState(String v) { value.clear(); if (v != null && !v.isEmpty()) value.addAll(Arrays.asList(v.split(","))); }
 
         @Override public List<AbstractWidget> create(MenuScreen s, int x, int w) {
             Button b = Button.builder(Component.literal(value.isEmpty() ? "Default" : String.join(",", value)), btn ->
@@ -220,6 +229,8 @@ public abstract class Field {
             return decimals == 0 ? String.valueOf(Math.round(value)) : String.format(Locale.ROOT, "%." + decimals + "f", value);
         }
         @Override public void reset() { value = def; }
+        @Override public String saveState() { return value == null ? null : String.valueOf(value); }
+        @Override public void loadState(String v) { try { value = Double.valueOf(v); } catch (Exception e) { value = def; } }
 
         @Override public List<AbstractWidget> create(MenuScreen s, int x, int w) {
             double start = value == null ? 0 : (value - min) / (max - min);
@@ -246,6 +257,8 @@ public abstract class Field {
         public Text(String key, String label, String hint) { super(key, label); this.hint = hint; }
         @Override public String value() { return value.isBlank() ? null : value.trim(); }
         @Override public void reset() { value = ""; }
+        @Override public String saveState() { return value.isBlank() ? null : value; }
+        @Override public void loadState(String v) { value = v == null ? "" : v; }
         @Override public List<AbstractWidget> create(MenuScreen s, int x, int w) {
             EditBox e = new EditBox(s.font(), x, 0, w, 20, Component.literal(label));
             e.setMaxLength(128);
@@ -269,6 +282,8 @@ public abstract class Field {
         }
         @Override public String value() { return value.isBlank() ? null : value.trim(); }
         @Override public void reset() { value = ""; }
+        @Override public String saveState() { return value.isBlank() ? null : value; }
+        @Override public void loadState(String v) { value = v == null ? "" : v; }
         @Override public List<AbstractWidget> create(MenuScreen s, int x, int w) {
             EditBox e = new EditBox(s.font(), x, 0, w - 22, 20, Component.literal(label));
             e.setMaxLength(128);

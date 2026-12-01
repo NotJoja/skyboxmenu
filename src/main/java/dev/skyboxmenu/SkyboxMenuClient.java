@@ -18,6 +18,8 @@ public class SkyboxMenuClient implements ClientModInitializer {
         OPEN_KEY = KeyBindingHelper.registerKeyBinding(
                 new KeyMapping("key.skyboxmenu.open", InputConstants.Type.KEYSYM, com.mojang.blaze3d.platform.InputConstants.KEY_K, category));
 
+        dev.skyboxmenu.ui.MenuState.load();
+
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (OPEN_KEY.consumeClick()) {
                 if (mc.screen == null && mc.player != null) {
