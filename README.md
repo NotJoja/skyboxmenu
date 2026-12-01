@@ -10,6 +10,8 @@ It works with any Custom Skyboxes resource pack, for example
 Skybox Menu does not touch the Custom Skyboxes internals. It builds the same commands you would type
 and sends them, so anything the commands can do, the menu can do.
 
+**Download:** [Modrinth](https://modrinth.com/mod/skyboxmenu) | [GitHub Releases](https://github.com/NotJoja/skyboxmenu/releases)
+
 ## Requirements
 
 - Minecraft 1.21.11, Fabric Loader 0.16+, Java 21
