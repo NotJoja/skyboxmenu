@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "skyboxmenu",
+  "version": "${version}",
+  "name": "Skybox Menu",
+  "description": "A menu for the Custom Skyboxes mod: every /customskyboxes command as a point-and-click screen.",
+  "authors": ["NotJoja"],
+  "license": "MIT",
+  "icon": "assets/skyboxmenu/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.skyboxmenu.SkyboxMenuClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-key-binding-api-v1": "*"
+  },
+  "recommends": { "customskyboxes": "*" }
+}
