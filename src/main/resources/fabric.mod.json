@@ -8,7 +8,7 @@
   "license": "MIT",
   "icon": "assets/skyboxmenu/icon.png",
   "environment": "client",
-  "entrypoints": { "client": ["dev.skyboxmenu.SkyboxMenuClient"] },
+  "entrypoints": { "client": ["de.joja.skyboxmenu.SkyboxMenuClient"] },
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.11",

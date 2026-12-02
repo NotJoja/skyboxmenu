@@ -3,7 +3,7 @@ plugins {
 }
 
 version = project.mod_version
-group = 'dev.skyboxmenu'
+group = 'de.joja.skyboxmenu'
 base { archivesName = 'skyboxmenu' }
 
 repositories { }

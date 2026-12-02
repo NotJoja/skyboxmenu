@@ -1,4 +1,4 @@
-package dev.skyboxmenu.ui;
+package de.joja.skyboxmenu.ui;
 
 import java.util.List;
 import java.util.function.Supplier;

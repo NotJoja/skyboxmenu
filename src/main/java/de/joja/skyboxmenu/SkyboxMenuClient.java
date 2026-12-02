@@ -1,7 +1,7 @@
-package dev.skyboxmenu;
+package de.joja.skyboxmenu;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import dev.skyboxmenu.ui.MenuScreen;
+import de.joja.skyboxmenu.ui.MenuScreen;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
@@ -18,7 +18,7 @@ public class SkyboxMenuClient implements ClientModInitializer {
         OPEN_KEY = KeyBindingHelper.registerKeyBinding(
                 new KeyMapping("key.skyboxmenu.open", InputConstants.Type.KEYSYM, com.mojang.blaze3d.platform.InputConstants.KEY_K, category));
 
-        dev.skyboxmenu.ui.MenuState.load();
+        de.joja.skyboxmenu.ui.MenuState.load();
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             while (OPEN_KEY.consumeClick()) {

@@ -1,4 +1,4 @@
-package dev.skyboxmenu.ui;
+package de.joja.skyboxmenu.ui;
 
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.AbstractWidget;

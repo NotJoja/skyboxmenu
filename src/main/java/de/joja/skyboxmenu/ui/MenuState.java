@@ -1,4 +1,4 @@
-package dev.skyboxmenu.ui;
+package de.joja.skyboxmenu.ui;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

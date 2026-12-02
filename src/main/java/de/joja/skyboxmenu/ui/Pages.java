@@ -1,12 +1,12 @@
-package dev.skyboxmenu.ui;
+package de.joja.skyboxmenu.ui;
 
-import dev.skyboxmenu.Assets;
+import de.joja.skyboxmenu.Assets;
 
 import java.util.*;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
-import dev.skyboxmenu.ui.Field.*;
+import de.joja.skyboxmenu.ui.Field.*;
 
 /** Every command of CustomSkyboxes expressed as form fields. */
 public final class Pages {

@@ -1,7 +1,7 @@
-package dev.skyboxmenu.ui;
+package de.joja.skyboxmenu.ui;
 
-import dev.skyboxmenu.Cmd;
-import dev.skyboxmenu.SkyboxMenuClient;
+import de.joja.skyboxmenu.Cmd;
+import de.joja.skyboxmenu.SkyboxMenuClient;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
